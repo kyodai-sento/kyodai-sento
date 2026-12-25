@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>京大銭湯サークル｜俺らが使う銭湯は俺らが磨く！</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --main-navy: #0a2259;     /* サークルロゴの藍色 */
+      --sub-blue: #163d8f;      /* グラデーション用の紺青 */
+      --accent-cyan: #38bdf8;   /* 湯気・水滴の差し色 */
+      --bg-white: #ffffff;
+      --bg-light: #f4f7fb;
+      --text-main: #111827;
+      --text-sub: #4b5563;
+      --border-color: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background-color: var(--bg-white);
+      color: var(--text-main);
+      line-height: 1.85;
+      letter-spacing: 0.04em;
+      overflow-x: hidden;
+    }
+
+    .en {
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: 0.1em;
+    }
+
+    /* ヘッダー */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: 80px;
+      padding: 0 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      background: rgba(10, 34, 89, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .header-logo img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      object-fit: cover;
+      /* ここから下を微調整（白い余白を外に追い出す） */
+      transform: scale(1.95);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 32px;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: color 0.25s;
+    }
+
+    nav a:hover {
+      color: var(--accent-cyan);
+    }
+
+    .nav-cta {
+      background-color: #ffffff;
+      color: var(--main-navy) !important;
+      padding: 10px 22px;
+      border-radius: 50px;
+      transition: transform 0.2s !important;
+    }
+
+    .nav-cta:hover {
+      transform: scale(1.05);
+    }
+
+    /* ヒーローセクション */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--main-navy) 0%, var(--sub-blue) 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      padding: 120px 5% 100px;
+      overflow: hidden;
+    }
+
+    .hero-bg-text {
+      position: absolute;
+      right: -2%;
+      bottom: 5%;
+      font-size: clamp(6rem, 16vw, 15rem);
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.04);
+      line-height: 0.9;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .hero-circle-1, .hero-circle-2 {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+    }
+
+    .hero-circle-1 {
+      width: 600px;
+      height: 600px;
+      top: -150px;
+      right: -100px;
+      animation: pulse 8s infinite alternate;
+    }
+
+    .hero-circle-2 {
+      width: 400px;
+      height: 400px;
+      bottom: -100px;
+      left: -100px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, transparent 70%);
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.08); }
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 48px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      letter-spacing: 0.1em;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 4.8vw, 3.8rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 24px;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-title span {
+      color: var(--accent-cyan);
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 40px;
+      max-width: 560px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background-color: #ffffff;
+      color: var(--main-navy);
+      padding: 16px 36px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      transition: all 0.25s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-outline {
+      border: 2px solid rgba(255, 255, 255, 0.6);
+      color: #ffffff;
+      padding: 14px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: all 0.25s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: #ffffff;
+    }
+
+    .hero-logo-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-logo-wrap img {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      border: 8px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      object-fit: cover;
+      animation: float 5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    /* 共通セクション */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 5%;
+    }
+
+    section {
+      padding: 110px 0;
+    }
+
+    .sec-head {
+      margin-bottom: 56px;
+    }
+
+    .sec-head-en {
+      display: inline-block;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--sub-blue);
+      background: rgba(22, 61, 143, 0.08);
+      padding: 4px 14px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    .sec-head-ja {
+      font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+      font-weight: 900;
+      color: var(--main-navy);
+      line-height: 1.3;
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* MISSION（掃除後の貸切風呂写真を使用） */
+    .mission-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .mission-visual {
+      position: relative;
+    }
+
+    .mission-img-main {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(10, 34, 89, 0.15);
+    }
+
+    .mission-tag-card {
+      position: absolute;
+      bottom: -20px;
+      right: -16px;
+      background: var(--main-navy);
+      color: #ffffff;
+      padding: 16px 24px;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(10, 34, 89, 0.25);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .mission-lead {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--main-navy);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .mission-body p {
+      color: var(--text-sub);
+      margin-bottom: 16px;
+      font-size: 0.98rem;
+    }
+
+    /* DATA */
+    .stats-band {
+      background-color: var(--bg-light);
+      padding: 90px 0;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      padding: 36px 24px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(10, 34, 89, 0.05);
+      border-bottom: 4px solid var(--main-navy);
+      transition: transform 0.3s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+
+    .stat-num {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: var(--main-navy);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .stat-num small {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-left: 2px;
+    }
+
+    .stat-sub {
+      font-size: 0.8rem;
+      color: var(--sub-blue);
+      font-weight: 700;
+    }
+
+    /* ACTIVITIES（添付写真をフル活用！） */
+    .activity-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .act-card {
+      background: #ffffff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--border-color);
+      transition: transform 0.3s, box-shadow 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .act-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 40px rgba(10, 34, 89, 0.12);
+    }
+
+    .act-img-wrap {
+      position: relative;
+      height: 240px;
+      overflow: hidden;
+      background-color: var(--main-navy);
+    }
+
+    .act-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .act-card:hover .act-img-wrap img {
+      transform: scale(1.08);
+    }
+
+    .act-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: var(--main-navy);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 6px 14px;
+      border-radius: 50px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .act-content {
+      padding: 28px;
+      flex-grow: 1;
+    }
+
+    .act-content h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--main-navy);
+      margin-bottom: 12px;
+    }
+
+    .act-content p {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      line-height: 1.8;
+    }
+
+    /* OVERVIEW */
+    .overview-wrap {
+      background: var(--bg-light);
+      padding: 48px;
+      border-radius: 20px;
+    }
+
+    .overview-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .overview-table tr {
+      border-bottom: 1px solid #dce2ec;
+    }
+
+    .overview-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .overview-table th {
+      width: 26%;
+      text-align: left;
+      padding: 20px 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--main-navy);
+    }
+
+    .overview-table td {
+      padding: 20px 12px;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    /* JOIN US（Instagram / X の公式ボタン） */
+    .join-banner {
+      background: linear-gradient(135deg, var(--main-navy) 0%, #1d4ed8 100%);
+      border-radius: 24px;
+      padding: 80px 40px;
+      text-align: center;
+      color: #ffffff;
+      box-shadow: 0 20px 50px rgba(10, 34, 89, 0.25);
+    }
+
+    .join-banner h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+
+    .join-banner p {
+      max-width: 620px;
+      margin: 0 auto 40px;
+      font-size: 1rem;
+      opacity: 0.92;
+    }
+
+    .sns-btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .sns-btn {
+      background: #ffffff;
+      color: var(--main-navy);
+      font-weight: 700;
+      padding: 16px 36px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .sns-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Instagram用のアクセントホバー */
+    .sns-btn.insta:hover {
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      color: #ffffff;
+    }
+
+    /* X用のアクセントホバー */
+    .sns-btn.x-twitter:hover {
+      background: #000000;
+      color: #ffffff;
+    }
+
+    /* フッター */
+    footer {
+      background: #07173d;
+      color: rgba(255, 255, 255, 0.7);
+      padding: 50px 5%;
+      margin-top: 100px;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-sns {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-sns a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: color 0.2s;
+    }
+
+    .footer-sns a:hover {
+      color: var(--accent-cyan);
+    }
+
+    /* スマホ対応 */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero-desc { margin: 0 auto 32px; }
+      .hero-btns { justify-content: center; }
+      .hero-logo-wrap img { width: 200px; height: 200px; }
+      .mission-grid { grid-template-columns: 1fr; }
+      .mission-tag-card { right: 12px; bottom: -16px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .activity-cards { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      nav ul { display: none; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .overview-wrap { padding: 24px; }
+      .overview-table th, .overview-table td { display: block; width: 100%; padding: 8px 0; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+<header>
+    <a href="#" class="header-logo">
+      <span style="display:inline-flex; width:40px; height:40px; border-radius:50%; overflow:hidden; border:2px solid #fff; flex-shrink:0;">
+        <img src="サークルロゴ_2.jpg" alt="京大銭湯サークル" style="width:100%; height:100%; object-fit:cover; transform:scale(1.42);">
+      </span>
+      <span>京大銭湯サークル</span>
+    </a>
+    </a>
+    </a>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#mission" class="en">MISSION</a></li>
+        <li><a href="#stats" class="en">DATA</a></li>
+        <li><a href="#activities" class="en">ACTIVITIES</a></li>
+        <li><a href="#overview" class="en">OVERVIEW</a></li>
+        <li><a href="#join" class="nav-cta en">JOIN US</a></li>
+        <li><a href="#access" class="en">ACCESS</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ヒーローセクション -->
+  <div class="hero">
+    <div class="hero-circle-1"></div>
+    <div class="hero-circle-2"></div>
+    <div class="hero-bg-text en">SENTO<br>KYOTO</div>
+
+    <div class="hero-inner">
+      <div>
+        <span class="hero-badge en">KYOTO UNIV. SENTO CIRCLE — 5TH YEAR</span>
+        <h1 class="hero-title">俺らが使う銭湯は、<br><span>俺らが磨く！</span></h1>
+        <p class="hero-desc">
+          京都・百万遍「東山湯温泉」の深夜掃除から、毎月26日の風呂の日交流会まで。
+          100名以上の仲間とともに、京都の銭湯文化を次の世代へ繋ぐ学生サークルです。
+        </p>
+        <div class="hero-btns">
+          <a href="#join" class="btn-primary">新歓・見学に参加する</a>
+          <a href="#activities" class="btn-outline">活動内容を見る</a>
+        </div>
+      </div>
+     <div class="hero-logo-wrap">
+        <div style="width:280px; height:280px; border-radius:50%; overflow:hidden; border:8px solid rgba(255,255,255,0.25); box-shadow:0 20px 50px rgba(0,0,0,0.35); animation:float 5s ease-in-out infinite;">
+          <img src="サークルロゴ_2.jpg" alt="京大銭湯サークルロゴ" style="width:100%; height:100%; object-fit:cover; transform:scale(1.42); border:none; box-shadow:none; animation:none;">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MISSION -->
+  <section id="mission">
+    <div class="container">
+      <div class="sec-head fade-up">
+        <span class="sec-head-en en">MISSION / ABOUT US</span>
+        <h2 class="sec-head-ja">ただ浸かるだけじゃない。<br>自分たちの手で銭湯を守る。</h2>
+      </div>
+
+      <div class="mission-grid fade-up">
+        <div class="mission-visual">
+          <img src="入浴中.jpeg" alt="掃除後の貸切風呂を楽しむメンバー" class="mission-img-main">
+          <div class="mission-tag-card">
+            ♨️ 掃除後のご褒美・貸切風呂！
+          </div>
+        </div>
+        <div class="mission-body">
+          <h3 class="mission-lead">学生の街・京都の銭湯を、<br>未来へ残すアクションを。</h3>
+          <p>
+            京都の暮らしと学生生活を長年支えてきた「銭湯」。しかし現在、後継者不足や設備維持の負担などにより、多くの銭湯が存続の危機に直面しています。
+          </p>
+          <p>
+            「お世話になっている銭湯に、学生のパワーで恩返しがしたい」——そんな想いから立ち上がったのが京大銭湯サークルです。
+          </p>
+          <p>
+            営業終了後の浴室をブラシで磨き上げ、ピカピカになった後の貸切風呂で語り合う。ここには、ただの「銭湯好きの集まり」を超えた熱いコミュニティがあります。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DATA（数字で見るサークル） -->
+  <div id="stats" class="stats-band">g
+    <div class="container">
+      <div class="sec-head fade-up" style="text-align: center;">
+        <span class="sec-head-en en">BY THE NUMBERS</span>
+        <h2 class="sec-head-ja">数字で見る京大銭湯サークル</h2>
+      </div>
+      <div class="stats-grid fade-up">
+        <div class="stat-card">
+          <div class="stat-label">サークル歴史</div>
+          <div class="stat-num en">5<small>年目</small></div>
+          <div class="stat-sub">2022年設立</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">在籍メンバー数</div>
+          <div class="stat-num en">100<small>名超</small></div>
+          <div class="stat-sub">京大最大級の銭湯コミュニティ</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">男女比</div>
+          <div class="stat-num en">3 : 7</div>
+          <div class="stat-sub">女性メンバーも多数活躍中！</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">他大生・学外比率</div>
+          <div class="stat-num en">約40<small>%</small></div>
+          <div class="stat-sub">他大生・社会人・高校生も歓迎</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIVITIES（活動内容） -->
+  <section id="activities">
+    <div class="container">
+      <div class="sec-head fade-up">
+        <span class="sec-head-en en">ACTIVITIES</span>
+        <h2 class="sec-head-ja">3つのメイン活動</h2>
+      </div>
+
+      <div class="activity-cards fade-up">
+        <!-- 活動1：掃除中写真 -->
+        <div class="act-card">
+          <div class="act-img-wrap">
+            <span class="act-badge en">WEEKLY ×3</span>
+            <img src="掃除中.jpeg" alt="東山湯の深夜掃除の様子" style="object-position: center 40%;">
+          </div>
+          <div class="act-content">
+            <h3>東山湯の深夜掃除</h3>
+            <p>週に3回、百万遍「東山湯温泉」の営業終了後に深夜掃除のお手伝いをしています。普段は見られない銭湯の裏側を知り、湯船や洗い場をピカピカに磨き上げる一番のメイン活動です。</p>
+          </div>
+        </div>
+
+        <!-- 活動2：東山湯暖簾（外観）写真 -->
+        <div class="act-card">
+          <div class="act-img-wrap">
+            <span class="act-badge en">OUR BASE</span>
+            <img src="東山湯暖簾.jpg" alt="東山湯温泉の暖簾と外観" style="object-position: center 55%;">
+          </div>
+          <div class="act-content">
+            <h3>拠点・東山湯温泉との繋がり</h3>
+            <p>活動拠点の「東山湯温泉」は、学生や地域の方に長年愛される老舗銭湯。暖簾をくぐれば温かい常連さんや番台さんとの交流が生まれる、私たちの大切なホームグラウンドです。</p>
+          </div>
+        </div>
+
+        <!-- 活動3：掃除後の貸切風呂 -->
+        <div class="act-card">
+          <div class="act-img-wrap">
+            <span class="act-badge en">EVERY 26TH & TRIP</span>
+            <img src="入浴中.jpeg" alt="掃除後の貸切風呂と交流会">
+          </div>
+          <div class="act-content">
+            <h3>毎月26日交流会＆温泉遠征</h3>
+            <p>毎月26日の「風呂の日」には、ご飯会や少し遠くの銭湯への遠征など定例交流会を開催！不定期でメンバー同士で温泉旅行に出かけるなど、フットワーク軽く楽しんでいます。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OVERVIEW（団体概要） -->
+  <section id="overview" style="padding-top: 0;">
+    <div class="container">
+      <div class="sec-head fade-up">
+        <span class="sec-head-en en">OVERVIEW</span>
+        <h2 class="sec-head-ja">サークル概要</h2>
+      </div>
+      <div class="overview-wrap fade-up">
+        <table class="overview-table">
+          <tr>
+            <th>団体名</th>
+            <td>京大銭湯サークル</td>
+          </tr>
+          <tr>
+            <th>設立</th>
+            <td>2022年（現在5年目）</td>
+          </tr>
+          <tr>
+            <th>会長</th>
+            <td>中丸</td>
+          </tr>
+          <tr>
+            <th>在籍人数</th>
+            <td>100名以上（男女比 3：7）</td>
+          </tr>
+          <tr>
+            <th>所属構成</th>
+            <td>京都大学・他大学（約4割）・社会人・高校生など多様なメンバーが在籍</td>
+          </tr>
+          <tr>
+            <th>活動拠点</th>
+            <td>百万遍「東山湯温泉」ほか、京都市内・各地の銭湯・温泉</td>
+          </tr>
+          <tr>
+            <th>参加条件</th>
+            <td>「銭湯を守りたい！」「銭湯が好き！」という気持ちがあれば誰でも大歓迎</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </section>
+<!-- ACCESS（東山湯温泉・Googleマップ） -->
+  <section id="access" style="padding-top: 0;">
+    <div class="container">
+      <div class="sec-head fade-up">
+        <span class="sec-head-en en">ACCESS</span>
+        <h2 class="sec-head-ja">活動拠点・東山湯温泉</h2>
+      </div>
+      <div class="overview-wrap fade-up" style="padding: 32px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; align-items: center;">
+          
+          <!-- 左側：店舗情報 -->
+          <div>
+            <h3 style="font-size: 1.35rem; font-weight: 700; color: var(--main-navy); margin-bottom: 16px;">東山湯温泉</h3>
+            <p style="font-size: 0.95rem; color: var(--text-sub); margin-bottom: 12px;">
+              〒606-8225<br>
+              京都府京都市左京区田中門前町27
+            </p>
+            <p style="font-size: 0.9rem; color: var(--text-sub); line-height: 1.8;">
+              <strong>営業時間：</strong>15:00 〜 24:30<br>
+              <strong>定休日：</strong>金曜日<br>
+              <strong>アクセス：</strong>百万遍交差点すぐ（京阪「出町柳駅」から徒歩約6〜10分）
+            </p>
+            <a href="https://maps.google.com/?q=東山湯温泉+京都府京都市左京区田中門前町27" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-top: 20px; background-color: var(--main-navy); color: #ffffff; text-decoration: none; padding: 12px 24px; border-radius: 50px; font-size: 0.85rem; font-weight: 700;">
+              Googleマップアプリで開く
+            </a>
+          </div>
+
+          <!-- 右側：埋め込みマップ -->
+          <div style="border-radius: 14px; overflow: hidden; box-shadow: 0 8px 24px rgba(10, 34, 89, 0.08); height: 320px;">
+            <iframe
+              src="https://maps.google.com/maps?q=東山湯温泉+京都府京都市左京区田中門前町27&t=m&z=16&output=embed&iwloc=B"
+              width="100%"
+              height="100%"
+              style="border: 0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- JOIN US -->
+  <div class="container">
+    <div id="join" class="join-banner fade-up">
+      <span class="hero-badge en">JOIN OUR COMMUNITY</span>
+      <h2>一緒に銭湯を磨きませんか？</h2>
+      <p>
+        京大生はもちろん、他大生・社会人・高校生まで誰でも大歓迎！<br>
+        まずは東山湯の掃除体験や、毎月26日の交流会に気軽に遊びに来てください。
+      </p>
+      <div class="sns-btn-group">
+        <a href="https://www.instagram.com/kyodai_sento?utm_source=ig_web_button_share_sheet&jplx=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="sns-btn insta">
+          <!-- Instagram アイコン (SVG) -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          公式 Instagram
+        </a>
+        <a href="https://x.com/kyodai_sento?s=20" target="_blank" rel="noopener noreferrer" class="sns-btn x-twitter">
+          <!-- X アイコン (SVG) -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          公式 X（旧Twitter）
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- フッター -->
+  <footer>
+    <div class="footer-inner">
+      <div style="font-weight: 700; color: #ffffff; font-size: 1.05rem;">京大銭湯サークル</div>
+      <div class="footer-sns">
+        <a href="https://www.instagram.com/kyodai_sento?utm_source=ig_web_button_share_sheet&jplx=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://x.com/kyodai_sento?s=20" target="_blank" rel="noopener noreferrer">X (Twitter)</a>
+      </div>
+      <div>&copy; KYOTO UNIV. SENTO CIRCLE All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <!-- スクロールアニメーション用JavaScript -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
