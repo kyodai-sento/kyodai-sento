@@ -44,66 +44,7 @@
       font-family: 'Montserrat', sans-serif;
       letter-spacing: 0.1em;
     }
-/* ===== オープニング演出（ズームアップして消える） ===== */
-    .opening-splash {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background-color: var(--main-navy, #0a2259);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 1;
-      visibility: visible;
-      /* 消えるときのフェード時間 */
-      transition: opacity 0.3s ease, visibility 0.3s ease;
-    }
 
-    .opening-logo-circle {
-      width: min(320px, 68vw);
-      height: min(320px, 68vw);
-      border-radius: 50%;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      /* 開いた瞬間のズームアップ登場 */
-      animation: logoZoomIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .opening-logo-circle img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    @keyframes logoZoomIn {
-      0% {
-        opacity: 0;
-        transform: scale(0.7);
-      }
-      50% {
-        opacity: 1;
-        transform: scale(1);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1.08);
-      }
-    }
-
-    /* 消える瞬間：さらにズームアップしながらフェードアウト */
-    .opening-splash.is-hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .opening-splash.is-hidden .opening-logo-circle {
-      transform: scale(1.25);
-      transition: transform 0.8s ease;
-    }
     /* ヘッダー */
     header {
       position: fixed;
@@ -629,12 +570,6 @@
   </style>
 </head>
 <body>
-<!-- ===== オープニング画面（サイトを開いた瞬間にロゴが大きく表示される） ===== -->
-  <div id="opening-splash" class="opening-splash">
-    <div class="opening-logo-circle">
-      <img src="サークルロゴ.jpg" alt="京大銭湯サークルロゴ">
-    </div>
-  </div>
   <!-- ヘッダー -->
 <header>
     <a href="#" class="header-logo">
