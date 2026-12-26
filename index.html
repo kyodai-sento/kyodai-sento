@@ -131,7 +131,7 @@
       border-color: var(--main-navy);
     }
 
-    /* ===== HERO（背景写真・中央揃え） ===== */
+  /* ===== HERO（5枚の背景写真・自動スライドショー） ===== */
     .hero {
       position: relative;
       width: 100%;
@@ -142,11 +142,45 @@
       text-align: center;
       color: #ffffff;
       padding: 110px 24px 80px;
-      background-image: url('入浴中.jpeg');
+      overflow: hidden;
+    }
+
+    /* 背景スライドを入れる土台 */
+    .hero-slides {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    /* 各スライド写真 */
+    .hero-slide {
+      position: absolute;
+      inset: 0;
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-      overflow: hidden;
+      opacity: 0;
+      transform: scale(1.0);
+      transition: opacity 1.5s ease-in-out, transform 6s ease-out;
+    }
+
+    /* 表示中の写真 */
+    .hero-slide.active {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+
+    /* 文字を見やすくするための暗めグラデーション */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(10, 34, 89, 0.45) 0%,
+        rgba(10, 20, 40, 0.62) 100%
+      );
+      z-index: 1;
     }
 
     .hero::before {
@@ -617,7 +651,16 @@
   </header>
 
   <!-- HERO -->
-  <section class="hero">
+<section class="hero">
+    <!-- 背景スライドショー（5枚） -->
+    <div class="hero-slides">
+      <div class="hero-slide active" style="background-image: url('紹介写真①.jpg');"></div>
+      <div class="hero-slide" style="background-image: url('紹介写真②.jpg');"></div>
+      <div class="hero-slide" style="background-image: url('紹介写真③.jpg');"></div>
+      <div class="hero-slide" style="background-image: url('紹介写真④.jpg');"></div>
+      <div class="hero-slide" style="background-image: url('入浴中.jpeg');"></div>
+    </div>
+
     <div class="hero-inner fade-up">
       <span class="hero-en en">KYOTO UNIV. SENTO CIRCLE</span>
       <h1 class="hero-title">
