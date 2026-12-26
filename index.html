@@ -1,13 +1,12 @@
-<!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta name="google-site-verification" content="jM-irgC3mDZDP9hl8QXo8t7b-Y_F9S3rw84yQKYEcc4" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>京大銭湯サークル</title>
- <link rel="preconnect" href="https://fonts.googleapis.com">
- <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
- <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -31,11 +30,12 @@
       scroll-behavior: smooth;
     }
 
-   body {
-  font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
-  color: #333333;
-  line-height: 1.8;
-  margin: 0;
+    body {
+      font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+      color: #333333;
+      line-height: 1.8;
+      margin: 0;
+      background-color: var(--bg-white);
     }
 
     .en {
@@ -43,108 +43,95 @@
       letter-spacing: 0.1em;
     }
 
- /* ===== ヘッダー（写真に重ねる透明スタイル） ===== */
-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 100;
-  padding: 18px 32px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  box-sizing: border-box;
-  /* 最初は帯なし・完全透明 */
-  background: transparent;
-  transition: background-color 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease;
-}
+    /* ===== ヘッダー（写真に重ねる透明スタイル） ===== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 18px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: transparent;
+      transition: background-color 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease;
+    }
 
-/* 文字・リンクの色（写真の上なので白） */
-header a,
-header .logo-text {
-  color: #ffffff;
-  text-decoration: none;
-  font-weight: 700;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-  transition: opacity 0.25s ease, color 0.35s ease;
-}
+    .header-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.1rem;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      transition: color 0.35s ease, opacity 0.25s ease;
+    }
 
-header a:hover {
-  opacity: 0.75;
-}
+    .header-logo-img {
+      display: inline-flex;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
 
-/* スクロールしたときだけ、優しいすりガラス風の白背景にする */
-header.is-scrolled {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-  padding: 12px 32px;
-}
+    .header-logo-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
-header.is-scrolled a,
-header.is-scrolled .logo-text {
-  color: var(--main-navy, #0a2259);
-  text-shadow: none;
-}
+    nav ul {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
 
-/* ヒーロー上部の余白を少し詰めて、写真が一番上から見えるように */
-.hero {
-  margin-top: 0;
-  padding-top: 100px;
-}
-  /* ===== ヘッダー（写真に重ねる透明スタイル） ===== */
-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 100;
-  padding: 18px 32px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  box-sizing: border-box;
-  /* 最初は帯なし・完全透明 */
-  background: transparent;
-  transition: background-color 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease;
-}
+    header nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      transition: opacity 0.25s ease, color 0.35s ease;
+    }
 
-/* 文字・リンクの色（写真の上なので白） */
-header a,
-header .logo-text {
-  color: #ffffff;
-  text-decoration: none;
-  font-weight: 700;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-  transition: opacity 0.25s ease, color 0.35s ease;
-}
+    header nav a:hover {
+      opacity: 0.75;
+    }
 
-header a:hover {
-  opacity: 0.75;
-}
+    .nav-cta {
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      padding: 6px 16px;
+      border-radius: 50px;
+    }
 
-/* スクロールしたときだけ、優しいすりガラス風の白背景にする */
-header.is-scrolled {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-  padding: 12px 32px;
-}
+    /* スクロールしたときだけ、優しいすりガラス風の白背景にする */
+    header.is-scrolled {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      padding: 12px 5%;
+    }
 
-header.is-scrolled a,
-header.is-scrolled .logo-text {
-  color: var(--main-navy, #0a2259);
-  text-shadow: none;
-}
+    header.is-scrolled .header-logo,
+    header.is-scrolled nav a {
+      color: var(--main-navy);
+      text-shadow: none;
+    }
 
-/* ヒーロー上部の余白を少し詰めて、写真が一番上から見えるように */
-.hero {
-  margin-top: 0;
-  padding-top: 100px;
-}
-    /* ヒーローセクション */
-    /* ===== HERO（背景写真・中央揃えで整える） ===== */
+    header.is-scrolled .nav-cta {
+      border-color: var(--main-navy);
+    }
+
+    /* ===== HERO（背景写真・中央揃え） ===== */
     .hero {
       position: relative;
       width: 100%;
@@ -154,12 +141,11 @@ header.is-scrolled .logo-text {
       justify-content: center;
       text-align: center;
       color: #ffffff;
-      padding: 120px 24px 80px;
+      padding: 110px 24px 80px;
       background-image: url('入浴中.jpeg');
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-      box-sizing: border-box;
       overflow: hidden;
     }
 
@@ -169,8 +155,8 @@ header.is-scrolled .logo-text {
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(10, 34, 89, 0.5) 0%,
-        rgba(10, 20, 40, 0.65) 100%
+        rgba(10, 34, 89, 0.48) 0%,
+        rgba(10, 20, 40, 0.62) 100%
       );
       z-index: 1;
     }
@@ -187,7 +173,7 @@ header.is-scrolled .logo-text {
       display: inline-block;
       font-size: 0.9rem;
       font-weight: 700;
-      letter-spacing: 0.25em;
+      letter-spacing: 0.2em;
       color: #ffffff;
       margin-bottom: 18px;
       padding: 6px 18px;
@@ -197,8 +183,8 @@ header.is-scrolled .logo-text {
     }
 
     .hero-title {
-      font-size: clamp(1.9rem, 5vw, 3.3rem);
-      font-weight: 800;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 900;
       line-height: 1.4;
       letter-spacing: 0.05em;
       color: #ffffff;
@@ -218,7 +204,7 @@ header.is-scrolled .logo-text {
     .hero-btn {
       display: inline-block;
       background-color: #ffffff;
-      color: var(--main-navy, #0a2259);
+      color: var(--main-navy);
       text-decoration: none;
       padding: 14px 36px;
       border-radius: 50px;
@@ -255,7 +241,7 @@ header.is-scrolled .logo-text {
       color: var(--sub-blue);
       background: rgba(22, 61, 143, 0.08);
       padding: 4px 14px;
-      border-radius: 4px;
+      border-radius: 50px;
       margin-bottom: 12px;
     }
 
@@ -263,7 +249,7 @@ header.is-scrolled .logo-text {
       font-size: clamp(1.8rem, 3.5vw, 2.4rem);
       font-weight: 900;
       color: var(--main-navy);
-      line-height: 1.3;
+      line-height: 1.35;
     }
 
     .fade-up {
@@ -277,7 +263,7 @@ header.is-scrolled .logo-text {
       transform: translateY(0);
     }
 
-    /* MISSION（掃除後の貸切風呂写真を使用） */
+    /* MISSION */
     .mission-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -379,7 +365,7 @@ header.is-scrolled .logo-text {
       font-weight: 700;
     }
 
-    /* ACTIVITIES（添付写真をフル活用！） */
+    /* ACTIVITIES */
     .activity-cards {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -486,7 +472,7 @@ header.is-scrolled .logo-text {
       color: var(--text-main);
     }
 
-    /* JOIN US（Instagram / X の公式ボタン） */
+    /* JOIN US */
     .join-banner {
       background: linear-gradient(135deg, var(--main-navy) 0%, #1d4ed8 100%);
       border-radius: 24px;
@@ -494,6 +480,17 @@ header.is-scrolled .logo-text {
       text-align: center;
       color: #ffffff;
       box-shadow: 0 20px 50px rgba(10, 34, 89, 0.25);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      padding: 6px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 50px;
+      margin-bottom: 16px;
     }
 
     .join-banner h2 {
@@ -536,13 +533,11 @@ header.is-scrolled .logo-text {
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
     }
 
-    /* Instagram用のアクセントホバー */
     .sns-btn.insta:hover {
       background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
       color: #ffffff;
     }
 
-    /* X用のアクセントホバー */
     .sns-btn.x-twitter:hover {
       background: #000000;
       color: #ffffff;
@@ -585,10 +580,6 @@ header.is-scrolled .logo-text {
 
     /* スマホ対応 */
     @media (max-width: 900px) {
-      .hero-inner { grid-template-columns: 1fr; text-align: center; }
-      .hero-desc { margin: 0 auto 32px; }
-      .hero-btns { justify-content: center; }
-      .hero-logo-wrap img { width: 200px; height: 200px; }
       .mission-grid { grid-template-columns: 1fr; }
       .mission-tag-card { right: 12px; bottom: -16px; }
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
@@ -606,15 +597,12 @@ header.is-scrolled .logo-text {
 </head>
 <body>
   <!-- ヘッダー -->
-<header>
+  <header>
     <a href="#" class="header-logo">
-      <span style="display:inline-flex; width:40px; height:40px; border: radius 0%;; overflow:hidden; border:0px solid #fff; flex-shrink:0;">
-        <img src="サークルロゴ.jpg" alt="京大銭湯サークル" style="width:100%; height:100%; object-fit:cover">
+      <span class="header-logo-img">
+        <img src="サークルロゴ.jpg" alt="京大銭湯サークル">
       </span>
       <span>京大銭湯サークル</span>
-    </a>
-    </a>
-    </a>
     </a>
     <nav>
       <ul>
@@ -622,13 +610,13 @@ header.is-scrolled .logo-text {
         <li><a href="#stats" class="en">DATA</a></li>
         <li><a href="#activities" class="en">ACTIVITIES</a></li>
         <li><a href="#overview" class="en">OVERVIEW</a></li>
-        <li><a href="#join" class="nav-cta en">JOIN US</a></li>
         <li><a href="#access" class="en">ACCESS</a></li>
+        <li><a href="#join" class="nav-cta en">JOIN US</a></li>
       </ul>
     </nav>
   </header>
 
- <!-- HERO -->
+  <!-- HERO -->
   <section class="hero">
     <div class="hero-inner fade-up">
       <span class="hero-en en">KYOTO UNIV. SENTO CIRCLE</span>
@@ -655,7 +643,7 @@ header.is-scrolled .logo-text {
         <div class="mission-visual">
           <img src="入浴中.jpeg" alt="掃除後の貸切風呂を楽しむメンバー" class="mission-img-main">
           <div class="mission-tag-card">
-             掃除後のご褒美・貸切風呂を堪能中！
+            掃除後のご褒美・貸切風呂を堪能中！
           </div>
         </div>
         <div class="mission-body">
@@ -668,13 +656,14 @@ header.is-scrolled .logo-text {
           </p>
           <p>
             営業終了後の浴室では床をブラシで磨いたりタイルをたわしでこすったり、一生懸命に掃除をします。大将のご好意により、掃除後には貸切風呂を頂いています！ぴかぴかのお風呂で友達とゆっくり話し合う時間は日々の休憩所。
+          </p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- DATA（数字で見るサークル） -->
-  <div id="stats" class="stats-band">g
+  <div id="stats" class="stats-band">
     <div class="container">
       <div class="sec-head fade-up" style="text-align: center;">
         <span class="sec-head-en en">BY THE NUMBERS</span>
@@ -722,7 +711,7 @@ header.is-scrolled .logo-text {
           </div>
           <div class="act-content">
             <h3>東山湯の深夜掃除</h3>
-            <p>月・火・土曜日の週に3回、深夜24:30から東山湯温の営業終了後に深夜掃除のお手伝いをしています。普段は見られない銭湯の裏側を知り、湯船や洗い場をピカピカに磨き上げる一番のメイン活動です。</p>
+            <p>月・火・土曜日の週に3回、深夜24:30から東山湯温泉の営業終了後に深夜掃除のお手伝いをしています。普段は見られない銭湯の裏側を知り、湯船や洗い場をピカピカに磨き上げる一番のメイン活動です。</p>
           </div>
         </div>
 
@@ -734,14 +723,14 @@ header.is-scrolled .logo-text {
           </div>
           <div class="act-content">
             <h3>東山湯の営業のお手伝い</h3>
-            <p>活動拠点の「東山湯温泉」は、学生や地域の方に長年愛される老舗銭湯。番台業務や開店自前の準備のお手伝いもしています。</p>
+            <p>活動拠点の「東山湯温泉」は、学生や地域の方に長年愛される老舗銭湯。番台業務や開店前の準備のお手伝いもしています。</p>
           </div>
         </div>
 
         <!-- 活動3：掃除後の貸切風呂 -->
         <div class="act-card">
           <div class="act-img-wrap">
-            <span class="act-badge en">EVERY 26TH & TRIP</span>
+            <span class="act-badge en">EVERY 26TH &amp; TRIP</span>
             <img src="入浴中.jpeg" alt="掃除後の貸切風呂と交流会">
           </div>
           <div class="act-content">
@@ -794,7 +783,8 @@ header.is-scrolled .logo-text {
       </div>
     </div>
   </section>
-<!-- ACCESS（東山湯温泉・Googleマップ） -->
+
+  <!-- ACCESS（東山湯温泉・Googleマップ） -->
   <section id="access" style="padding-top: 0;">
     <div class="container">
       <div class="sec-head fade-up">
@@ -838,6 +828,7 @@ header.is-scrolled .logo-text {
       </div>
     </div>
   </section>
+
   <!-- JOIN US -->
   <div class="container">
     <div id="join" class="join-banner fade-up">
@@ -849,14 +840,12 @@ header.is-scrolled .logo-text {
       </p>
       <div class="sns-btn-group">
         <a href="https://www.instagram.com/kyodai_sento?utm_source=ig_web_button_share_sheet&jplx=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="sns-btn insta">
-          <!-- Instagram アイコン (SVG) -->
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
           </svg>
           公式 Instagram
         </a>
         <a href="https://x.com/kyodai_sento?s=20" target="_blank" rel="noopener noreferrer" class="sns-btn x-twitter">
-          <!-- X アイコン (SVG) -->
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
           </svg>
@@ -878,7 +867,7 @@ header.is-scrolled .logo-text {
     </div>
   </footer>
 
-  <!-- スクロールアニメーション用JavaScript -->
+  <!-- スクロールアニメーション＆ヘッダー色切り替え -->
   <script>
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -889,16 +878,15 @@ header.is-scrolled .logo-text {
     }, { threshold: 0.12 });
 
     document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
-  </script>
-  <script>
+
     const header = document.querySelector('header');
-     window.addEventListener('scroll', () => {
+    window.addEventListener('scroll', () => {
       if (window.scrollY > 60) {
-          header.classList.add('is-scrolled');
+        header.classList.add('is-scrolled');
       } else {
         header.classList.remove('is-scrolled');
-    }
-  });
-</script>
+      }
+    });
+  </script>
 </body>
 </html>
