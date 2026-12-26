@@ -14,10 +14,11 @@
       --sub-blue: #163d8f;      /* グラデーション用の紺青 */
       --accent-cyan: #38bdf8;   /* 湯気・水滴の差し色 */
       --bg-white: #ffffff;
-      --bg-light: #f4f7fb;
+      --bg-light: #faf7f2;
       --text-main: #111827;
       --text-sub: #4b5563;
       --border-color: #e5e7eb;
+      --accent-red: #80202e;
     }
 
     * {
@@ -237,8 +238,8 @@
 
     .hero-btn {
       display: inline-block;
-      background-color: #ffffff;
-      color: var(--main-navy);
+      background-color: var(--accent-red);
+      color: #ffffff;
       text-decoration: none;
       padding: 14px 36px;
       border-radius: 50px;
@@ -272,8 +273,8 @@
       display: inline-block;
       font-size: 0.9rem;
       font-weight: 800;
-      color: var(--sub-blue);
-      background: rgba(22, 61, 143, 0.08);
+      color: var(--accent-red);
+      background: var(--accent-red-soft);
       padding: 4px 14px;
       border-radius: 50px;
       margin-bottom: 12px;
@@ -321,7 +322,7 @@
       position: absolute;
       bottom: -20px;
       right: -16px;
-      background: var(--main-navy);
+      background: var(--accent-red);
       color: #ffffff;
       padding: 16px 24px;
       border-radius: 14px;
@@ -364,7 +365,7 @@
       border-radius: 16px;
       text-align: center;
       box-shadow: 0 8px 24px rgba(10, 34, 89, 0.05);
-      border-bottom: 4px solid var(--main-navy);
+      border-bottom: 4px solid var(--accent-red);
       transition: transform 0.3s;
     }
 
