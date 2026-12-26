@@ -890,6 +890,15 @@ header.is-scrolled .logo-text {
 
     document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
   </script>
-
+  <script>
+    const header = document.querySelector('header');
+     window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+          header.classList.add('is-scrolled');
+      } else {
+        header.classList.remove('is-scrolled');
+    }
+  });
+</script>
 </body>
 </html>
