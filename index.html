@@ -162,7 +162,7 @@
       background-repeat: no-repeat;
       opacity: 0;
       transform: scale(1.0);
-      transition: opacity 1.5s ease-in-out, transform 6s ease-out;
+      transition: opacity 1.5s ease-in-out, transform 3s ease-out;
     }
 
     /* 表示中の写真 */
@@ -665,7 +665,7 @@
     <div class="hero-inner fade-up">
       <span class="hero-en en">KYOTO UNIV. SENTO CIRCLE</span>
       <h1 class="hero-title">
-        人とつながるから<br>心まで温まる
+        みんんがいるから<br>心まで温まる
       </h1>
       <p class="hero-desc">
         京大銭湯サークルは東山湯温泉の清掃ボランティアや<br>
@@ -762,7 +762,7 @@
         <!-- 活動2：東山湯暖簾（外観）写真 -->
         <div class="act-card">
           <div class="act-img-wrap">
-            <span class="act-badge en">OUR BASE</span>
+            <span class="act-badge en">COMMUNITY</span>
             <img src="紹介写真②.jpg" alt="フロの日に船岡温泉を堪能" style="object-position: center 55%;">
           </div>
           <div class="act-content">
@@ -774,8 +774,8 @@
         <!-- 活動3：掃除後の貸切風呂 -->
         <div class="act-card">
           <div class="act-img-wrap">
-            <span class="act-badge en">EVERY 26TH &amp; TRIP</span>
-            <img src="NF紹介①.jpeg" alt="NFの様子">
+            <span class="act-badge en">ORIGINAL GOODS</span>
+            <img src="NF紹介①.jpg" alt="NFの様子">
           </div>
           <div class="act-content">
             <h3>オリジナルグッズの販売・制作</h3>
@@ -931,6 +931,16 @@
         header.classList.remove('is-scrolled');
       }
     });
+
+    const slides = document.querySelectorAll('.hero-slide');
+    let currentSlide = 0;
+    if (slides.length > 0) {
+      setInterval(() => {
+        slides[currentSlide].classList.remove('active');
+        currentSlide = (currentSlide + 1) % slides.length;
+        slides[currentSlide].classList.add('active');
+      }, 5000);
+    }
   </script>
 </body>
 </html>
