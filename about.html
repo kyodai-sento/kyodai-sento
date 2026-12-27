@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>団体紹介｜京大銭湯サークル</title>
-  <meta name="description" content="京都大学銭湯サークル（京大銭湯サークル）の団体紹介ページです。理念、大切にしている姿勢、数字で見る活動実績、団体概要を紹介します。">
+  <meta name="description" content="京都大学銭湯サークル（京大銭湯サークル）の団体紹介ページです。5代目会長の挨拶、2022年からのあゆみ、よくある質問（Q&A）、団体概要を紹介します。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -44,20 +44,19 @@
       letter-spacing: 0.1em;
     }
 
-    /* ===== ヘッダー（下層ページなので最初から見やすい白すりガラス風） ===== */
+    /* ===== ヘッダー ===== */
     header {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       z-index: 100;
-      padding: 14px 5%;
+      padding: 18px 5%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
-      box-shadow: 0 4px 16px rgba(10, 34, 89, 0.06);
+      background: transparent;
+      transition: background-color 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease;
     }
 
     .header-logo {
@@ -65,9 +64,11 @@
       align-items: center;
       gap: 12px;
       text-decoration: none;
-      color: var(--main-navy);
+      color: #ffffff;
       font-weight: 900;
       font-size: 1.1rem;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      transition: color 0.35s ease;
     }
 
     .header-logo-img {
@@ -77,6 +78,7 @@
       border-radius: 50%;
       overflow: hidden;
       flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
     }
 
     .header-logo-img img {
@@ -94,71 +96,159 @@
     }
 
     header nav a {
-      color: var(--main-navy);
+      color: #ffffff;
       text-decoration: none;
       font-weight: 700;
       font-size: 0.9rem;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
       transition: color 0.25s ease, opacity 0.25s ease;
     }
 
     header nav a:hover {
-      color: var(--accent-red);
+      opacity: 0.78;
     }
 
     .nav-cta {
-      border: 1.5px solid var(--accent-red);
-      color: var(--accent-red) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
       padding: 6px 18px;
       border-radius: 50px;
     }
 
-    .nav-cta:hover {
-      background: var(--accent-red);
-      color: #ffffff !important;
+    header.is-scrolled {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 16px rgba(10, 34, 89, 0.08);
+      padding: 12px 5%;
     }
 
-    /* ===== ページトップ見出し ===== */
-    .page-hero {
-      padding: 150px 5% 80px;
-      background: linear-gradient(180deg, var(--bg-light) 0%, var(--bg-white) 100%);
-      text-align: center;
-      border-bottom: 1px solid var(--border-color);
+    header.is-scrolled .header-logo,
+    header.is-scrolled nav a {
+      color: var(--main-navy);
+      text-shadow: none;
     }
 
-    .page-hero-en {
-      display: inline-block;
-      font-size: 0.85rem;
-      font-weight: 800;
+    header.is-scrolled .nav-cta {
+      border-color: var(--accent-red);
       color: var(--accent-red);
-      background: var(--accent-red-soft);
-      padding: 5px 16px;
-      border-radius: 50px;
+    }
+
+    /* ===== 上部ヒーロー（写真背景） ===== */
+    .about-hero {
+      position: relative;
+      width: 100%;
+      min-height: 56vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 140px 5% 60px;
+      color: #ffffff;
+      background-image: url('紹介写真②.jpg');
+      background-size: cover;
+      background-position: center 35%;
+      background-repeat: no-repeat;
+      overflow: hidden;
+    }
+
+    .about-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(10, 34, 89, 0.45) 0%,
+        rgba(10, 20, 40, 0.72) 100%
+      );
+      z-index: 1;
+    }
+
+    .about-hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .breadcrumb {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.85);
       margin-bottom: 14px;
     }
 
-    .page-hero h1 {
-      font-size: clamp(2rem, 4.5vw, 2.8rem);
+    .breadcrumb a {
+      color: #ffffff;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .about-hero-en {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      color: #ffffff;
+      background: var(--accent-red);
+      padding: 4px 14px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+    }
+
+    .about-hero h1 {
+      font-size: clamp(2.1rem, 4.8vw, 3.2rem);
       font-weight: 900;
-      color: var(--main-navy);
-      margin-bottom: 16px;
+      line-height: 1.3;
+      margin-bottom: 12px;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
     }
 
-    .page-hero p {
-      max-width: 640px;
-      margin: 0 auto;
-      color: var(--text-sub);
+    .about-hero p {
+      max-width: 620px;
       font-size: 1rem;
+      color: rgba(255, 255, 255, 0.94);
     }
 
-    /* ===== 共通コンテナ ===== */
+    /* ===== ページ内目次ナビ ===== */
+    .toc-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      padding: 18px 5%;
+    }
+
+    .toc-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .toc-inner a {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--main-navy);
+      background: var(--bg-light);
+      padding: 7px 18px;
+      border-radius: 50px;
+      border: 1px solid var(--border-color);
+      transition: all 0.2s ease;
+    }
+
+    .toc-inner a:hover {
+      background: var(--main-navy);
+      color: #ffffff;
+      border-color: var(--main-navy);
+    }
+
+    /* ===== 共通コンテナ・見出し ===== */
     .container {
-      max-width: 980px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 0 5%;
     }
 
     section {
-      padding: 90px 0;
+      padding: 96px 0;
     }
 
     .bg-soft {
@@ -168,12 +258,12 @@
     }
 
     .sec-head {
-      margin-bottom: 40px;
+      margin-bottom: 44px;
     }
 
     .sec-head-en {
       display: inline-block;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 800;
       color: var(--accent-red);
       background: var(--accent-red-soft);
@@ -183,60 +273,231 @@
     }
 
     .sec-head-ja {
-      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
       font-weight: 900;
       color: var(--main-navy);
       line-height: 1.4;
     }
 
-    /* ===== 1. 京大銭湯サークルとは ===== */
-    .intro-lead {
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--main-navy);
-      margin-bottom: 20px;
-      line-height: 1.65;
-    }
-
-    .intro-text p {
-      color: var(--text-sub);
-      margin-bottom: 16px;
-      font-size: 0.98rem;
-    }
-
-    .pillar-grid {
+    /* ===== 1. 会長挨拶（写真＋ストーリー） ===== */
+    .message-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 48px;
+      box-shadow: 0 14px 40px rgba(10, 34, 89, 0.06);
+      border: 1px solid var(--border-color);
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-top: 40px;
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: 48px;
+      align-items: start;
     }
 
-    .pillar-card {
-      background: var(--bg-light);
-      padding: 28px 24px;
-      border-radius: 16px;
-      border-top: 4px solid var(--main-navy);
+    .president-photo-wrap {
+      text-align: center;
     }
 
-    .pillar-card h3 {
-      font-size: 1.08rem;
+    .president-photo {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 18px;
+      box-shadow: 0 12px 28px rgba(10, 34, 89, 0.14);
+      display: block;
+    }
+
+    .president-profile {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 2px solid var(--accent-red);
+      display: inline-block;
+      width: 100%;
+    }
+
+    .president-role {
+      font-size: 0.82rem;
       font-weight: 700;
+      color: var(--accent-red);
+      display: block;
+    }
+
+    .president-name {
+      font-size: 1.3rem;
+      font-weight: 900;
       color: var(--main-navy);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .president-sub {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+    }
+
+    .message-quote {
+      font-size: clamp(1.35rem, 2.5vw, 1.7rem);
+      font-weight: 900;
+      color: var(--main-navy);
+      margin-bottom: 24px;
+      line-height: 1.5;
+      padding-left: 18px;
+      border-left: 5px solid var(--accent-red);
+    }
+
+    .message-body p {
+      color: var(--text-main);
+      font-size: 0.98rem;
+      margin-bottom: 18px;
+      line-height: 2;
+    }
+
+    /* ===== 2. あゆみ（タイムライン年表） ===== */
+    .timeline {
+      position: relative;
+      max-width: 820px;
+      margin: 0 auto;
+      padding-left: 32px;
+    }
+
+    /* 縦のライン */
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      bottom: 8px;
+      left: 8px;
+      width: 3px;
+      background: linear-gradient(180deg, var(--main-navy) 0%, var(--accent-red) 100%);
+      border-radius: 3px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 36px;
+      background: #ffffff;
+      padding: 26px 28px;
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(10, 34, 89, 0.05);
+      border: 1px solid var(--border-color);
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 年表の丸ポッチ */
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -31px;
+      top: 30px;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--accent-red);
+      border: 4px solid var(--bg-light);
+      box-shadow: 0 0 0 2px var(--accent-red);
+    }
+
+    .timeline-year {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--main-navy);
+      padding: 3px 14px;
+      border-radius: 50px;
       margin-bottom: 10px;
     }
 
-    .pillar-card p {
-      font-size: 0.9rem;
-      color: var(--text-sub);
-      line-height: 1.75;
+    .timeline-item h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--main-navy);
+      margin-bottom: 8px;
+      line-height: 1.5;
     }
 
-    /* ===== 2. 団体概要（OVERVIEW） ===== */
+    .timeline-item p {
+      font-size: 0.94rem;
+      color: var(--text-sub);
+      line-height: 1.85;
+    }
+
+    /* ===== 3. よくある質問（アコーディオンFAQ） ===== */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .faq-item {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(10, 34, 89, 0.04);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 20px 24px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--main-navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-q-label {
+      color: var(--accent-red);
+      font-weight: 900;
+      margin-right: 10px;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .faq-icon {
+      font-size: 1.2rem;
+      color: var(--accent-red);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      padding: 0 24px 22px 52px;
+      font-size: 0.94rem;
+      color: var(--text-sub);
+      line-height: 1.85;
+      border-top: 1px dashed var(--border-color);
+      padding-top: 16px;
+    }
+
+    .faq-note {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.88rem;
+      color: var(--text-sub);
+    }
+
+    /* ===== 4. 団体概要 ===== */
     .overview-wrap {
-      background: var(--bg-white);
-      padding: 36px 44px;
-      border-radius: 20px;
-      box-shadow: 0 8px 28px rgba(10, 34, 89, 0.05);
+      background: #ffffff;
+      padding: 40px 48px;
+      border-radius: 22px;
+      box-shadow: 0 10px 30px rgba(10, 34, 89, 0.05);
       border: 1px solid var(--border-color);
     }
 
@@ -254,7 +515,7 @@
     }
 
     .overview-table th {
-      width: 28%;
+      width: 26%;
       text-align: left;
       padding: 18px 12px;
       font-size: 0.95rem;
@@ -269,113 +530,43 @@
       color: var(--text-main);
     }
 
-    /* ===== 3. なぜ、東山湯温泉なのか ===== */
-    .why-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 44px;
-      align-items: center;
-    }
-
-    .why-img {
-      width: 100%;
-      height: 320px;
-      object-fit: cover;
-      border-radius: 18px;
-      box-shadow: 0 14px 32px rgba(10, 34, 89, 0.12);
-    }
-
-    /* ===== 4. 大切にしている姿勢（Our Values） ===== */
-    .values-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-    }
-
-    .value-card {
-      background: var(--bg-white);
-      padding: 28px;
-      border-radius: 16px;
-      border-left: 5px solid var(--accent-red);
-      box-shadow: 0 6px 20px rgba(10, 34, 89, 0.04);
-    }
-
-    .value-card h3 {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--main-navy);
-      margin-bottom: 10px;
-    }
-
-    .value-card p {
-      font-size: 0.92rem;
-      color: var(--text-sub);
-    }
-
-    /* ===== 5. 数字で見る京大銭湯サークル（DATA） ===== */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-    }
-
-    .stat-card {
-      background: #ffffff;
-      padding: 32px 20px;
-      border-radius: 16px;
+    /* ===== トップへ戻るエリア ===== */
+    .cta-bottom {
+      background: linear-gradient(135deg, var(--main-navy) 0%, #1d4ed8 100%);
+      border-radius: 24px;
+      padding: 64px 36px;
       text-align: center;
-      box-shadow: 0 8px 24px rgba(10, 34, 89, 0.05);
-      border-bottom: 4px solid var(--accent-red);
+      color: #ffffff;
+      margin-top: 64px;
     }
 
-    .stat-label {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text-sub);
-      margin-bottom: 8px;
+    .cta-bottom h2 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 900;
+      margin-bottom: 14px;
     }
 
-    .stat-num {
-      font-size: 2.3rem;
-      font-weight: 800;
-      color: var(--main-navy);
-      line-height: 1.15;
-      margin-bottom: 6px;
-    }
-
-    .stat-num small {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--accent-red);
-      margin-left: 2px;
-    }
-
-    .stat-sub {
-      font-size: 0.78rem;
-      color: var(--sub-blue);
-      font-weight: 700;
-    }
-
-    /* ===== トップへ戻るボタン ===== */
-    .back-area {
-      text-align: center;
-      padding: 60px 5% 0;
+    .cta-bottom p {
+      font-size: 0.96rem;
+      opacity: 0.92;
+      margin-bottom: 28px;
     }
 
     .back-btn {
       display: inline-block;
-      background: var(--main-navy);
-      color: #ffffff;
+      background: #ffffff;
+      color: var(--main-navy);
       text-decoration: none;
-      padding: 14px 36px;
+      padding: 14px 38px;
       border-radius: 50px;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 0.95rem;
-      transition: transform 0.25s ease, background-color 0.25s ease;
+      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
     }
 
     .back-btn:hover {
       background: var(--accent-red);
+      color: #ffffff;
       transform: translateY(-2px);
     }
 
@@ -383,12 +574,12 @@
     footer {
       background: #07173d;
       color: rgba(255, 255, 255, 0.75);
-      padding: 46px 5%;
+      padding: 48px 5%;
       margin-top: 80px;
     }
 
     .footer-inner {
-      max-width: 1120px;
+      max-width: 1040px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -410,19 +601,24 @@
     }
 
     /* スマホ対応 */
-    @media (max-width: 820px) {
-      .pillar-grid,
-      .why-grid,
-      .values-grid { grid-template-columns: 1fr; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 860px) {
+      .message-card {
+        grid-template-columns: 1fr;
+        padding: 32px 24px;
+        gap: 32px;
+      }
+      .president-photo {
+        max-width: 300px;
+        margin: 0 auto;
+      }
     }
 
     @media (max-width: 600px) {
       nav ul { display: none; }
-      .stats-grid { grid-template-columns: 1fr; }
-      .overview-wrap { padding: 20px; }
+      .overview-wrap { padding: 22px; }
       .overview-table th, .overview-table td { display: block; width: 100%; padding: 8px 0; }
       .footer-inner { flex-direction: column; text-align: center; }
+      .faq-answer { padding-left: 24px; }
     }
   </style>
 </head>
@@ -439,7 +635,7 @@
     <nav>
       <ul>
         <li><a href="index.html#mission">理念</a></li>
-        <li><a href="about.html" style="color: var(--accent-red);">団体紹介</a></li>
+        <li><a href="about.html" style="border-bottom: 2px solid var(--accent-red);">団体紹介</a></li>
         <li><a href="index.html#activities">活動紹介</a></li>
         <li><a href="index.html#access">アクセス</a></li>
         <li><a href="index.html#join" class="nav-cta">お問い合わせ</a></li>
@@ -447,49 +643,160 @@
     </nav>
   </header>
 
-  <!-- ページ見出し -->
-  <div class="page-hero">
-    <span class="page-hero-en en">ABOUT US</span>
-    <h1>団体紹介</h1>
-    <p>京大銭湯サークルがどんな想いで生まれ、何を大切にして活動しているかをまとめました。</p>
+  <!-- 上部ヒーロー -->
+  <div class="about-hero">
+    <div class="about-hero-inner">
+      <div class="breadcrumb"><a href="index.html">トップ</a> &gt; 団体紹介</div>
+      <span class="about-hero-en en">ABOUT US</span>
+      <h1>団体紹介</h1>
+      <p>5代目会長の挨拶、2022年からのあゆみ、よくある質問など、京大銭湯サークルのストーリーをまとめました。</p>
+    </div>
   </div>
 
-  <!-- 1. 京大銭湯サークルとは -->
-  <section>
+  <!-- ページ内目次ナビ -->
+  <div class="toc-bar">
+    <div class="toc-inner">
+      <a href="#message">会長挨拶</a>
+      <a href="#history">あゆみ（年表）</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#overview">団体概要</a>
+    </div>
+  </div>
+
+  <!-- 1. 会長挨拶 -->
+  <section id="message">
     <div class="container">
       <div class="sec-head">
-        <span class="sec-head-en en">WHO WE ARE</span>
-        <h2 class="sec-head-ja">京大銭湯サークルとは</h2>
-      </div>
-      <div class="intro-text">
-        <p class="intro-lead">京都の銭湯文化に、学生のパワーで恩返しをするコミュニティ。</p>
-        <p>
-          2022年に京都大学の学生サークルとして立ち上がり、現在は京大生だけでなく他大生・社会人・高校生まで幅広いメンバーが在籍しています。
-        </p>
-        <p>
-          活動拠点の「東山湯温泉」での深夜清掃ボランティアを中心に、番台や開店前準備のお手伝い、毎月26日（風呂の日）の交流会、温泉遠征などを行っています。
-        </p>
+        <span class="sec-head-en en">MESSAGE</span>
+        <h2 class="sec-head-ja">会長挨拶</h2>
       </div>
 
-      <div class="pillar-grid">
-        <div class="pillar-card">
-          <h3>東山湯温泉の清掃</h3>
-          <p>月・火・土曜日の週3回、営業終了後の深夜に浴室や洗い場をピカピカに磨きます。普段は見られない銭湯の裏側を知れるメイン活動です。</p>
+      <div class="message-card">
+        <div class="president-photo-wrap">
+          <img src="顔写真ー中丸悠.jpg" alt="京大銭湯サークル5代目会長 中丸悠" class="president-photo">
+          <div class="president-profile">
+            <span class="president-role">京大銭湯サークル 5代目会長</span>
+            <span class="president-name">中丸 悠</span>
+            <span class="president-sub">京都大学 文学部 2回生</span>
+          </div>
         </div>
-        <div class="pillar-card">
-          <h3>“顔が知れる”関係づくり</h3>
-          <p>掃除のあとの貸切風呂での会話や、番台・開店準備のお手伝いを通じて、地域の方や大将との温かい関係を大切にしています。</p>
-        </div>
-        <div class="pillar-card">
-          <h3>毎月26日交流会＆遠征</h3>
-          <p>「風呂の日」にご飯会や銭湯巡りを開催。大学や学年の垣根を越えて、フットワーク軽く楽しんでいます。</p>
+
+        <div class="message-body">
+          <h3 class="message-quote">「起きてる？銭湯行こうぜ」</h3>
+          <p>
+            こんにちは。京大銭湯サークル5代目会長の中丸悠と申します。愉快な先輩方が作り上げ、興し、繋いできたこのサークルを次世代へとつなげていくため精一杯頑張ります。
+          </p>
+          <p>
+            銭湯にはまったのは忘れもしない2年前の大晦日です。高校を卒業し、一年間の浪人生活を送っていた私は、共通テストを二週間後に控え家にこもり切って勉強していました。その時、高校の野球部の同期から電話がかかってきました。「起きてる？銭湯行こうぜ」の一言に二つ返事でOKし、すぐに支度を整え銭湯に向かいました。
+          </p>
+          <p>
+            そこで周りの大学生活の話や思い出話を聞き、激励を受けたのをよく覚えています。あの頃一人だった私に独りではないことを教えてくれたのは、紛れもなく銭湯という場所だったからでした。例えばただの飲食店ではあの感覚は味わえなかったでしょう。この魅力を皆さんに発信していきたいです。
+          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. 団体概要（OVERVIEW） -->
-  <section class="bg-soft">
+  <!-- 2. あゆみ（年表） -->
+  <section id="history" class="bg-soft">
+    <div class="container">
+      <div class="sec-head" style="text-align: center;">
+        <span class="sec-head-en en">HISTORY</span>
+        <h2 class="sec-head-ja">京大銭湯サークルのあゆみ</h2>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="timeline-year en">2022</span>
+          <h3>創設・「ここで働かせてください」から始まった物語</h3>
+          <p>京都大学総合人間学部4回生の学生が、東山湯温泉の大将・シローさんに「ここで働かせてください」と頼みに行ったところからスタート。銭湯にドはまりし運営側に回りたくなった彼が、周りの友達に声をかけて人を集め、東山湯の清掃ボランティアを始めました。高齢の店主に代わり、東山湯温泉のInstagramアカウントも大学生が作成しました。</p>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-year en">2023</span>
+          <h3>2代目会長就任・コロナ禍での試練</h3>
+          <p>サークル創設者の卒業に伴い、2代目会長が就任。しかしコロナ禍の影響で、思うように活動できず大きく制限される時期を経験します。</p>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-year en">2024</span>
+          <h3>3代目会長・竹林昴大（現・大黒湯店主）のもとで再興</h3>
+          <p>竹林昴大（現・大黒湯店主）が3代目会長に就任。ほぼ活動がなくなっていた銭湯サークルに100人を超えるメンバーを集め、見事サークルを再興させました。</p>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-year en">2025</span>
+          <h3>初の女性会長が誕生</h3>
+          <p>サークル初となる女性会長（4代目）が就任。多様なメンバーが活躍する、より開かれたコミュニティへと成長していきます。</p>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-year en">2026</span>
+          <h3>5代目会長就任・東山湯温泉とともに歩む新たな章へ</h3>
+          <p>現会長の中丸悠が5代目会長に就任。2026年8月26日には、東山湯の大将・シローさんが脊柱管狭窄症の手術のため入院を余儀なくされ、銭湯サークルがこれまで以上に東山湯温泉に深く関わるようになります。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. よくある質問（FAQ） -->
+  <section id="faq">
+    <div class="container">
+      <div class="sec-head" style="text-align: center;">
+        <span class="sec-head-en en">Q &amp; A</span>
+        <h2 class="sec-head-ja">よくある質問</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>
+            <span><span class="faq-q-label">Q.</span>京大生以外（他大生・社会人・高校生）でも入れますか？</span>
+            <span class="faq-icon">+</span>
+          </summary>
+          <div class="faq-answer">
+            はい、大歓迎です！性別・年齢・国籍・学歴を問わず誰でも参加できます。実際にメンバーの約4割は他大生や社会人など学外の方です。
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span><span class="faq-q-label">Q.</span>毎回参加しなければいけませんか？</span>
+            <span class="faq-icon">+</span>
+          </summary>
+          <div class="faq-answer">
+            参加は完全自由（シフト制などではありません）！気が向いた日や都合の合うタイミングだけの「ゆる参加」も大歓迎です。
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span><span class="faq-q-label">Q.</span>活動内容や持ち物を教えてください。</span>
+            <span class="faq-icon">+</span>
+          </summary>
+          <div class="faq-answer">
+            東山湯温泉の深夜清掃（週3回・24:30〜）がメイン活動です。濡れてもいい服やタオルなどを持参すればOK。掃除のあとは貸切風呂に入れます！（※詳細はInstagramのハイライト「サークルQ&amp;A」もご覧ください）
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span><span class="faq-q-label">Q.</span>入サーするにはどうすればいいですか？</span>
+            <span class="faq-icon">+</span>
+          </summary>
+          <div class="faq-answer">
+            公式InstagramまたはX（旧Twitter）のDMまでお気軽にご連絡ください！まずは清掃体験や毎月26日の交流会への参加もおすすめです。
+          </div>
+        </details>
+      </div>
+
+      <p class="faq-note">
+        その他の質問・最新のQ&amp;Aは、公式Instagramのハイライト「サークルQ&amp;A」でもまとめています。
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. 団体概要 -->
+  <section id="overview" class="bg-soft">
     <div class="container">
       <div class="sec-head">
         <span class="sec-head-en en">OVERVIEW</span>
@@ -507,7 +814,7 @@
           </tr>
           <tr>
             <th>会長</th>
-            <td>中丸 悠（京都大学文学部2回生）</td>
+            <td>中丸 悠（5代目会長／京都大学文学部2回生）</td>
           </tr>
           <tr>
             <th>在籍人数</th>
@@ -531,96 +838,14 @@
           </tr>
         </table>
       </div>
-    </div>
-  </section>
 
-  <!-- 3. なぜ、東山湯温泉なのか -->
-  <section>
-    <div class="container">
-      <div class="sec-head">
-        <span class="sec-head-en en">OUR BASE</span>
-        <h2 class="sec-head-ja">なぜ、東山湯温泉なのか</h2>
-      </div>
-      <div class="why-grid">
-        <div class="intro-text">
-          <p class="intro-lead">百万遍の暮らしを長年支えてきた、学生と地域の大切な場所。</p>
-          <p>
-            京大からほど近い百万遍にある「東山湯温泉」は、学生や地域の方に長年愛されてきた老舗の銭湯です。しかし近年、後継者不足や設備維持の負担などにより、多くの銭湯が存続の危機に直面しています。
-          </p>
-          <p>
-            「お世話になっているこの場所に、学生のパワーで恩返しがしたい」——そんな想いから、東山湯温泉を拠点に清掃や営業のお手伝いを続けています。
-          </p>
-        </div>
-        <div>
-          <img src="東山湯暖簾.jpg" alt="東山湯温泉の暖簾" class="why-img">
-        </div>
+      <div class="cta-bottom">
+        <h2>一緒に銭湯を磨きませんか？</h2>
+        <p>掃除体験や交流会の参加はいつでも大歓迎です。</p>
+        <a href="index.html" class="back-btn">トップページに戻る</a>
       </div>
     </div>
   </section>
-
-  <!-- 4. 大切にしている姿勢（Our Values） -->
-  <section class="bg-soft">
-    <div class="container">
-      <div class="sec-head">
-        <span class="sec-head-en en">OUR VALUES</span>
-        <h2 class="sec-head-ja">大切にしている姿勢</h2>
-      </div>
-      <div class="values-grid">
-        <div class="value-card">
-          <h3>「お世話になっている」という恩返しの気持ち</h3>
-          <p>長年この街と学生を支えてくれた銭湯への感謝をいちばんに置いて活動しています。</p>
-        </div>
-        <div class="value-card">
-          <h3>「楽しいからやる」と「なぜやるのか」を両方持つ</h3>
-          <p>深夜の掃除も、楽しくなければ続きません。仲間と笑い合いながら、銭湯を残す意味を各自が自分の言葉で語れる場を目指しています。</p>
-        </div>
-        <div class="value-card">
-          <h3>身体性のあるつながりを大切にする</h3>
-          <p>オンラインで何でも済む時代だからこそ、同じ釜の湯に浸かり、顔を合わせてゆっくり話す時間を大事にしています。</p>
-        </div>
-        <div class="value-card">
-          <h3>多様さを“そのまま”生かす</h3>
-          <p>京大生も他大生も社会人も、銭湯が好きな人なら誰でもウェルカム。立場や所属が違う人同士が混ざり合うからこそ面白い場所です。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. 数字で見る京大銭湯サークル（DATA） -->
-  <section>
-    <div class="container">
-      <div class="sec-head" style="text-align: center;">
-        <span class="sec-head-en en">BY THE NUMBERS</span>
-        <h2 class="sec-head-ja">数字で見る京大銭湯サークル</h2>
-      </div>
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-label">サークル歴史</div>
-          <div class="stat-num en">5<small>年目</small></div>
-          <div class="stat-sub">2022年設立</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">在籍メンバー数</div>
-          <div class="stat-num en">100<small>名超</small></div>
-          <div class="stat-sub">京大最大級の銭湯コミュニティ</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">男女比</div>
-          <div class="stat-num en">3 : 7</div>
-          <div class="stat-sub">女性メンバーも多数活躍中！</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">他大生・学外比率</div>
-          <div class="stat-num en">約40<small>%</small></div>
-          <div class="stat-sub">他大生・社会人・高校生も歓迎</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="back-area">
-    <a href="index.html" class="back-btn">トップページに戻る</a>
-  </div>
 
   <!-- フッター -->
   <footer>
@@ -633,6 +858,18 @@
       <div>&copy; KYOTO UNIV. SENTO CIRCLE All Rights Reserved.</div>
     </div>
   </footer>
+
+  <!-- ヘッダーのスクロール変化用 -->
+  <script>
+    const header = document.querySelector('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('is-scrolled');
+      } else {
+        header.classList.remove('is-scrolled');
+      }
+    });
+  </script>
 
 </body>
 </html>
