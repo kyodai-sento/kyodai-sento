@@ -162,7 +162,7 @@
       background-repeat: no-repeat;
       opacity: 0;
       transform: scale(1.0);
-      transition: opacity 1.5s ease-in-out, transform 1.5s ease-out;
+      transition: opacity 1s ease-in-out, transform 1s ease-out;
     }
 
     /* 表示中の写真 */
@@ -1134,7 +1134,7 @@
         slides[currentSlide].classList.remove('active');
         currentSlide = (currentSlide + 1) % slides.length;
         slides[currentSlide].classList.add('active');
-      }, 5000);
+      }, 3000);
     }
     // スマホ用ハンバーガーメニューの開閉
     const menuToggle = document.getElementById('menu-toggle');
