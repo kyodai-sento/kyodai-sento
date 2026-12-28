@@ -758,6 +758,37 @@
       .overview-table th, .overview-table td { display: block; width: 100%; padding: 8px 0; }
       .footer-inner { flex-direction: column; text-align: center; }
     }
+
+    /* ===== 活動紹介ページへのボタン ===== */
+    .activities-more-wrap {
+      text-align: center;
+      margin-top: 44px;
+    }
+
+    .activities-more-btn {
+      display: inline-block;
+      background-color: var(--main-navy, #0a2259);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.98rem;
+      padding: 15px 38px;
+      border-radius: 50px;
+      box-shadow: 0 8px 20px rgba(10, 34, 89, 0.16);
+      transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .activities-more-btn::after {
+      content: " →";
+      margin-left: 6px;
+    }
+
+    .activities-more-btn:hover {
+      background-color: var(--accent-red, #a62c2b);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(166, 44, 43, 0.22);
+    }
+    
   </style>
 </head>
 <body>
@@ -920,6 +951,11 @@
         </div>
       </div>
     </div>
+    <div class="activities-more-wrap">
+        <a href="activities.html" class="activities-more-btn">
+          さらに詳しく知りたい方はこちら
+        </a>
+      </div>
   </section>
 
   <!-- OVERVIEW（団体概要） -->
